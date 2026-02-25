@@ -7,7 +7,7 @@
 import express, { Express, Router } from 'express';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
-import WebSocket from 'ws';
+import WebSocket, { WebSocketServer } from 'ws';
 import { createHash } from 'crypto';
 import { transformSync } from 'esbuild';
 
@@ -31,7 +31,7 @@ export interface SourceDir {
 export class AxonModuleServer {
   private app?: Express;
   private router: Router;
-  private wss?: WebSocket.Server;
+  private wss?: WebSocketServer;
   private modules: Map<string, ModuleDefinition> = new Map();
   private moduleCache: Map<string, { content: string; hash: string }> = new Map();
   
@@ -243,7 +243,7 @@ export class AxonModuleServer {
     
     // Start hot reload WebSocket if enabled
     if (this.config.hotReload) {
-      this.wss = new WebSocket.Server({ port: port + 1 });
+      this.wss = new WebSocketServer({ port: port + 1 });
       console.log(`Hot reload WebSocket on port ${port + 1}`);
     }
     
@@ -268,7 +268,7 @@ export class AxonModuleServer {
       timestamp: Date.now()
     });
     
-    this.wss.clients.forEach(client => {
+    this.wss.clients.forEach((client: WebSocket) => {
       if (client.readyState === WebSocket.OPEN) {
         client.send(notification);
       }
