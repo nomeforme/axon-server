@@ -1,7 +1,7 @@
 <!-- gitnexus:start -->
 # GitNexus MCP
 
-This project is indexed by GitNexus as **axon-server** (41 symbols, 54 relationships, 2 execution flows).
+This project is indexed by GitNexus as **axon-server** (44 symbols, 54 relationships, 2 execution flows).
 
 GitNexus provides a knowledge graph over this codebase — call chains, blast radius, execution flows, and semantic search.
 
